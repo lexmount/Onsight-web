@@ -6,32 +6,34 @@
 
 <p align="center">
   <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-1d5bff?style=flat-square" alt="简体中文"></a>
-  <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF"><img src="https://img.shields.io/badge/Interactive_Report-6_Benchmarks_%26_HD_Demos-0d9668?style=flat-square" alt="Interactive Report"></a>
+  <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF"><img src="https://img.shields.io/badge/Interactive_Report-Continuous_Demos_%26_6_Benchmarks-0d9668?style=flat-square" alt="Interactive Report"></a>
+  <a href="https://webextract-api.lexmount.cn/health"><img src="https://img.shields.io/badge/Companion_Engine-WebExtract_RDM-0f766e?style=flat-square" alt="WebExtract RDM"></a>
   <a href="https://github.com/lexmount/BrowserAgent-benchmarks/tree/6cb76010a41b951bbf1227917753bd43524b55e2"><img src="https://img.shields.io/badge/Public_Traces-1%2C387_Tasks_(1s_Audit)-0f172a?style=flat-square" alt="1,387 Public Traces"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square" alt="MIT License"></a>
 </p>
 
 <p align="center">
   <b>Onsight Web is a TypeScript web agent that writes and executes JavaScript in a persistent session while driving Chrome over CDP.</b><br>
-  Instead of burning one LLM round-trip per click, it chains DOM mutations, live readiness waits, parallel tab reads, cross-page computation, and post-save reload checks in code.
+  Paired with host-isolated batch web search and sub-second <b>WebExtract RDM</b> structured DOM extraction, it chains UI mutations, live readiness waits, parallel tab reads, cross-page computation, and post-save reload verification in code.
 </p>
 
 <p align="center">
   <a href="#quickstart">Quickstart (No API Key)</a> ·
-  <a href="#real-world-demos">Demo Videos</a> ·
+  <a href="#real-world-continuous-demos">Continuous Demo Videos</a> ·
   <a href="#why-onsight-web">Core Capabilities</a> ·
+  <a href="#companion-engine-webextract-rdm--batch-search">WebExtract RDM</a> ·
   <a href="#benchmarks-cost--industry-comparison">Benchmarks &amp; Cost</a> ·
   <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF">Interactive Report ↗</a>
 </p>
 
 <p align="center">
   <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF">
-    <img src="assets/demo-hero-cryptpad.gif" alt="Onsight Web parsing 421 NPB baseball games, ranking 3,595 schedules in JS, catching leftover test text after CryptPad showed Saved, and reloading to verify all 12 games" width="100%">
+    <img src="assets/demo-ikea-bag.gif" alt="Unbroken Step 1 to 18 live recording of Onsight Web filtering desks by price and rating on IKEA.com, clicking Add to Bag, and auditing live Shopping Bag DOM line items for $0.0072" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <sub><b>What happens after a web app says “Saved”?</b> In <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt">Odysseys #094</a> (total inference cost <b>$0.096</b>), the agent parsed <b>421 live baseball games</b> on <code>npb.jp</code>, ranked <b>3,595 valid 12-stadium trips</b> in JavaScript, and wrote the itinerary into CryptPad. Although the editor displayed “Saved”, reloading the document exposed <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5031-L5059">leftover test text</a>. The agent scrubbed it, saved again, and <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5146-L5170">re-verified all 12 games</a> on a second reload.</sub>
+  <sub><b>Unbroken Continuous Live Run (Step 1 → 18, zero skipped steps, ~2.3× natural speed, $0.0072 total cost):</b> Driven live by <code>@lexmount/onsight-web</code> on <code>ikea.com</code>—dismissing banners, filtering complete desks by price &amp; customer rating in JavaScript, clicking Add to Bag, opening the Shopping Bag, and verifying live cart quantity and subtotal in the DOM. Even on complex multi-hour workflows like <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt">Odysseys #094</a> (<b>$0.096</b>), the agent parsed <b>421 NPB baseball games</b>, ranked <b>3,595 valid 12-stadium trips</b> in JS, reloaded CryptPad after it displayed “Saved” to catch <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5031-L5059">leftover test text</a>, and <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5146-L5170">re-verified all 12 games</a> on a second reload.</sub>
 </p>
 
 ---
@@ -42,6 +44,8 @@
 | :--- | :--- | :--- |
 | **Compound JS Turns** | Executes filter clicks, live DOM predicate waits (`page.waitFor`), and structured table reads inside a single model turn—cutting LLM round-trips and latency. | [`src/page.ts`](src/page.ts#L431) |
 | **Persistent Cross-Page State** | Keeps variables, parsed datasets, and helper functions alive across navigations in a V8/Node REPL. AST top-level rebinding avoids `const`/`let` redeclaration crashes across turns. | [`src/repl-transform.ts`](src/repl-transform.ts#L88) |
+| **Host-Isolated Batch Search** | Preloads `await search([q1..q8])` in the JS REPL to run up to 8 web queries concurrently in one turn while isolating API keys in the host process—skipping SERP CAPTCHAs. | [`src/core/search.ts`](src/core/search.ts#L41) |
+| **WebExtract RDM Extraction** | Preloads `await webextract(schema, instruction)` to capture live rendered Chrome DOM in `0ms` (keeping login, Shadow DOM & JSON-LD) and return strict schema-matched JSON & verbatim quotes in ~0.3s–0.7s. | [`src/core/webextract.ts`](src/core/webextract.ts#L697) |
 | **12-Tab Parallel Reading** | Opens up to 12 pages concurrently, strips script/layout noise while keeping JSON-LD and tables, saves full Markdown sources on disk, and returns targeted keyword passages. | [`src/lexmount-helpers.ts`](src/lexmount-helpers.ts#L2353) |
 | **Adaptive Waits & 94.7% Cache Hit** | Replaces blind fixed sleeps with network/DOM quiescence probes and keeps step prompts free of clock-timestamp noise—driving a **94.7% prompt cache hit rate**. | [`src/core/budget-delivery.ts`](src/core/budget-delivery.ts#L81) |
 | **Checkpoints & Delivery Guardrails** | `checkpoint()` atomically persists partial JSON progress against timeouts; pre-delivery checks enforce TypeBox schemas, reject placeholder text, verify referenced files, and prompt reload verification. | [`src/agent.ts`](src/agent.ts#L529) · [`src/lexmount-helpers.ts`](src/lexmount-helpers.ts#L1897) |
@@ -49,31 +53,66 @@
 
 ---
 
-## Real-World Demos
+## Companion Engine: WebExtract RDM & Batch Search
 
-> Watch all three full-resolution HD MP4 recordings with interactive controls in the **[Onsight Web Interactive Report ↗](https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF)**.
+Modern commercial pages routinely ship **400 KB to 2.2+ MB** of deeply nested hydrated DOM. Feeding raw markup into a general reasoning LLM burns context budget and degrades multi-turn accuracy.
 
-### 1. Dynamic Commercial SPA Configurator Across 5 Modals (`$0.019` · `100/100` Score)
+**WebExtract RDM** (`https://webextract-api.lexmount.cn`) is Lexmount’s dedicated HTML-to-Schema extraction engine—validated across our **1,387-task agent evaluation** as well as high-concurrency multi-industry (**SWDE**) and heavy modern e-commerce (**Zyte 400 KB+ median / 1.3 MB P90**) stress benchmarks:
 
-Navigating `ee.co.uk` to configure an **iPhone 16 in Ultramarine**, lock a monthly airtime plan + eSIM, bypass five carrier consent and upsell dialogs (cookies, insurance, Scam Guard, spend cap, phone case), attach the **Apple Arcade** add-on, and verify every basket line item in the live DOM before stopping safely pre-checkout ([full trajectory ↗](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/bu-bench-v2.1/results/bu2-144/trajectory.txt)):
+- **Sub-second structured extraction (`0.32s–0.67s`)** even on **2.2 MB** commercial HTML payloads, supporting `?keepalive=true` streaming heartbeats for large documents.
+- **0ms live Chrome DOM capture** via [`EXTRACT_DOM_JS`](src/core/webextract.ts#L34): serializes the active browser tab (preserving logged-in state, open Shadow DOM, `aria-*`/`data-*` attributes, resolved absolute URLs, and `<script type="application/ld+json">`) while stripping script/SVG/base64 bloat.
+- **Host-isolated credentials & automatic local fallback**: API keys stay inside the host Node process and never enter the untrusted JS worker; when unconfigured, `webextract()` seamlessly falls back to local JSON-LD and semantic DOM extraction.
+- **Works inside Onsight Web or standalone** over HTTPS (`GET https://webextract-api.lexmount.cn/health`) from any crawler or data pipeline:
+
+```ts
+const agent = await Onsight.create({
+  model: 'openai/gpt-5.4',
+  browser: Browser.chromium({ headless: true }),
+  llmapiWebextract: {
+    url: 'https://webextract-api.lexmount.cn/extract/webextract_jev', // auto-enables ?keepalive=true
+    apiKey: process.env.WEBEXTRACT_API_KEY,
+  },
+  llmapiSearch: {
+    url: process.env.SEARCH_API_URL!,
+    apiKey: process.env.SEARCH_API_KEY!,
+  },
+});
+
+// Inside the agent's JavaScript REPL (0ms live tab capture -> strict JSON + verbatim quotes):
+// const { data } = await webextract({
+//   product: 'Product title',
+//   price: 'Current sale price',
+//   citations: [{ topic: 'Return policy', quote: 'Exact verbatim sentence' }],
+// });
+```
+
+---
+
+## Real-World Continuous Demos
+
+> Every demo below is an **unbroken `Step 1 → Step N` live trajectory** (zero skipped steps, gently accelerated ~1.9×–2.5× for comfortable viewing). Watch all three full-resolution 1440P MP4 recordings with interactive playback controls in the **[Onsight Web Interactive Report ↗](https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF)**.
+
+### 1. Parallel 4-Tab GitHub Trending Audit & Atomic Checkpoint (`Step 1 → 11` · `$0.0038` · `~1.9×` Speed)
+
+Opening `github.com/trending/typescript`, launching the top 3 trending repositories (`Leonxlnx/cinetic`, `cloudflare/cloudflare-os`, `morluto/rea`) across **4 concurrent Chrome tabs**, switching tabs in JavaScript to verify each repository's live license and README heading, and auditing the saved workspace JSON checkpoint:
 
 <p align="center">
-  <img src="assets/demo-ee-iphone16.gif" alt="Configuring iPhone 16 Ultramarine, airtime plan, and Apple Arcade on EE.co.uk and verifying the live basket drawer for $0.019" width="100%">
+  <img src="assets/demo-github-parallel.gif" alt="Unbroken Step 1 to 11 recording of Onsight Web auditing top 3 trending TypeScript repositories across 4 parallel Chrome tabs and verifying a JSON checkpoint for $0.0038" width="100%">
 </p>
 
-### 2. 57-Second In-Browser Dual-Sort Table Reconciliation (`$0.0056` · `12` Turns)
+### 2. Dual-Sort 200-Row Box Office Table Reconciliation in V8 JS (`Step 1 → 10` · `$0.0045` · `~2.5×` Speed)
 
-Opening Box Office Mojo's live 200-row 2020 Worldwide table, capturing the Worldwide Top 10 into persistent V8 memory, re-sorting the **exact same table** by Domestic gross, computing the 6-film intersection in JavaScript, and auditing workspace JSON checkpoints—completed in **57.0 seconds for half a cent** ([full trajectory ↗](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/bu-bench-v1/results/5a0c2db3-a687-4dfe-b7e7-22d01eae23f6/trajectory.txt)):
+Loading Box Office Mojo's live 200-row 2020 Worldwide table, storing the Worldwide Top 10 in persistent V8 memory, clicking the `Domestic` column header to re-sort the **exact same table** in Chrome, intersecting both Top-10 rankings in JavaScript (`6` overlapping films), and verifying the JSON checkpoint ([public benchmark trace ↗](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/bu-bench-v1/results/5a0c2db3-a687-4dfe-b7e7-22d01eae23f6/trajectory.txt)):
 
 <p align="center">
-  <img src="assets/demo-boxoffice-57s.gif" alt="Reconciling Box Office Mojo Worldwide vs Domestic Top-10 rankings in persistent JavaScript in 57 seconds for $0.0056" width="100%">
+  <img src="assets/demo-boxoffice-57s.gif" alt="Unbroken Step 1 to 10 recording of Onsight Web reconciling Box Office Mojo Worldwide vs Domestic Top-10 rankings in persistent JavaScript for $0.0045" width="100%">
 </p>
 
 ---
 
 ## Benchmarks, Cost & Industry Comparison
 
-Lexmount’s full production system (pairing this TypeScript browser-coding kernel with hosted search/extraction tools and a Python co-processor on **DeepSeek V4.1 Flash**, frozen commit `e26c48d2`) was evaluated across **6 live web and desktop-browser benchmarks (1,387 tasks total)**. Total inference spend across all 1,387 tasks was **$44.11** (`$0.0162` median / `$0.0318` mean per task, **94.73% prompt cache hit rate** at official off-peak pricing: `$0.003/1M` cached input, `$0.15/1M` uncached input, `$0.60/1M` output). The standalone `@lexmount/onsight-web` package ships the open-source TypeScript engine and has not yet been benchmarked in isolation across all 1,387 tasks.
+Lexmount’s full production system (pairing this TypeScript browser-coding kernel with hosted Batch Search, **WebExtract RDM**, and a Python co-processor on **DeepSeek V4.1 Flash**, frozen commit `e26c48d2`) was evaluated across **6 live web and desktop-browser benchmarks (1,387 tasks total)**. Total inference spend across all 1,387 tasks was **$44.11** (`$0.0162` median / `$0.0318` mean per task, **94.73% prompt cache hit rate** at official off-peak pricing: `$0.003/1M` cached input, `$0.15/1M` uncached input, `$0.60/1M` output). The standalone `@lexmount/onsight-web` package ships the open-source TypeScript engine and has not yet been benchmarked in isolation across all 1,387 tasks.
 
 <p align="center">
   <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF#scores">
