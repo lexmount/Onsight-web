@@ -31,11 +31,11 @@
       <path d="M2 27 17 5l8 12M15 27 27 10l11 17H15Z" stroke="#ffffff" fill="none" stroke-width="4.4" stroke-linejoin="round"/>
       <circle cx="33" cy="5" r="3.8" fill="#ff7a45"/>
     </g>
-    <text x="58" y="25" fill="#7fb0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" letter-spacing="1.4">LEXMOUNT OPEN SOURCE  ·  TYPESCRIPT + CHROME CDP  ·  MIT LICENSE</text>
+    <text x="58" y="25" fill="#7fb0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" letter-spacing="1.4">LEXMOUNT OPEN SOURCE  ·  AUTONOMOUS WEB AGENT FOR CHROME  ·  MIT LICENSE</text>
 
     <text x="0" y="106" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-2.8">Onsight <tspan fill="url(#accent)">Web</tspan></text>
-    <text x="2" y="150" fill="#c7d8ef" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">Writes JavaScript as it browses. Keeps data alive across tabs.</text>
-    <text x="2" y="178" fill="#94aecf" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">Reloads web apps to verify what actually saved.</text>
+    <text x="2" y="150" fill="#c7d8ef" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">Navigates unfamiliar websites end to end—no brittle site rules required.</text>
+    <text x="2" y="178" fill="#94aecf" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">Frontier accuracy across 1,387 live web tasks at pennies per run.</text>
   </g>
 
   <!-- Right 3 KPI Telemetry Cards -->

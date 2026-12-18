@@ -13,14 +13,15 @@
 </p>
 
 <p align="center">
-  <b>Onsight Web is a TypeScript web agent that writes and executes JavaScript in a persistent session while driving Chrome over CDP.</b><br>
-  Paired with host-isolated batch web search and sub-second <b>WebExtract RDM</b> structured DOM extraction, it chains UI mutations, live readiness waits, parallel tab reads, cross-page computation, and post-save reload verification in code.
+  <b>Onsight Web is Lexmount’s open-source web agent engine that drives a real Chrome browser to complete complex tasks across unfamiliar websites.</b><br>
+  Give it a plain-language goal—comparing products across tabs, researching live records, filling multi-step forms, or editing online documents—and it navigates end to end, checks its own work, and returns structured JSON at pennies per task.
 </p>
 
 <p align="center">
+  <a href="#what-is-onsight-web">What Is Onsight Web?</a> ·
   <a href="#quickstart">Quickstart (No API Key)</a> ·
   <a href="#real-world-demos">Live Demos</a> ·
-  <a href="#why-onsight-web">Core Capabilities</a> ·
+  <a href="#how-it-works">Core Capabilities</a> ·
   <a href="#companion-engine-webextract-rdm--batch-search">WebExtract RDM</a> ·
   <a href="#benchmarks-cost--industry-comparison">Benchmarks &amp; Cost</a> ·
   <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF">Interactive Report ↗</a>
@@ -38,7 +39,17 @@
 
 ---
 
-## Why Onsight Web
+## What Is Onsight Web?
+
+Most real-world workflows—checking supplier portals, comparing multi-tab listings, submitting multi-step forms, or updating web apps—have no API and live behind interactive webpages.
+
+- **Beyond chatbots & brittle RPA**: Ordinary chatbots cannot operate live stateful websites, while traditional RPA scripts (`click #btn-3`) break whenever a site updates its layout or shows an unexpected popup.
+- **Beyond slow, $1–$5 click-by-click web agents**: First-generation browser agents take a screenshot and make a full LLM call for every single mouse click—making long tasks slow, forgetful across pages, and expensive.
+- **Onsight Web** (`@lexmount/onsight-web`, named after *onsight* rock climbing—solving an unfamiliar route cleanly on the very first attempt without prior rehearsal) is an MIT-licensed TypeScript SDK for Node.js. Instead of clicking one button per AI call, it lets the model execute batched browser logic in a persistent session, open tabs in parallel, pull structured data from cluttered pages in `<1s` via **WebExtract RDM**, verify changes before finishing, and hand control to a human operator whenever needed.
+
+---
+
+## How It Works
 
 | Capability | What It Does in Practice | Engine Source |
 | :--- | :--- | :--- |
