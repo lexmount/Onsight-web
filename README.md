@@ -1,14 +1,21 @@
-[![Onsight Web — a TypeScript web agent for Chrome. Lexmount’s full system scored 99% on Online-Mind2Web.](assets/onsight.svg)](https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF)
+[![Onsight Web · Browse, compute and verify in Chrome](assets/onsight-web.svg)](https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF)
 
-[简体中文](README.zh-CN.md) · [Quickstart](#quickstart) · [Interactive report](https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF) · [1,387 task records](https://github.com/lexmount/BrowserAgent-benchmarks/tree/6cb76010a41b951bbf1227917753bd43524b55e2)
+[简体中文](README.zh-CN.md) · [Quickstart](#quickstart) · [Interactive walkthrough](https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF) · [Benchmarks](#benchmarks)
 
-**Onsight Web is a TypeScript agent that writes JavaScript as it browses.** Give it a goal in plain language. It can drive Chrome, keep data across pages and return a typed result.
+**Onsight Web is a TypeScript agent that writes JavaScript as it browses.** In a single turn, it can apply a filter in Chrome, wait for the page to update and read the new prices. The data stays available across pages.
 
-Lexmount’s full system passed **297 of 300 Online-Mind2Web tasks**. Two of the three misses were [a human verification check](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/online-mind2web/results/d730f4ff450da1bd60a836163736ef6a_110325/result.json) and [a blocked cart request](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/online-mind2web/results/2c8ef01a92c71ba9ef2e59bb17eea2b3_110325/result.json). The pass rate was higher on accessible tasks. Both blocks count in the 99% above.
+## What happens after “Saved”?
 
-> How many films made the top ten by both worldwide and domestic box office in 2020?
+In [Odysseys task 094](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L4), Lexmount’s full system parsed a **421-game schedule** and ranked [3,595 possible schedules](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L1112-L1162) to visit all 12 home ballparks in Japanese pro baseball.
 
-The agent read **200 rows** in one browser call, sorted a copy in its JavaScript session and checked the order against the live site. **Six films** appeared on both lists. [Explore the two rankings](https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF) or [follow the execution trace](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/bu-bench-v1/results/5a0c2db3-a687-4dfe-b7e7-22d01eae23f6/trajectory.txt).
+The editor said “Saved.” When the agent reopened the itinerary, it found [leftover test text](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5054-L5059). It rewrote the document, opened it again and [verified all 12 games were there](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5167-L5170).
+
+## Inside the TypeScript engine
+
+- **[Parallel browsing](src/lexmount-helpers.ts#L2353)** launches up to 12 tabs together, extracts relevant passages and keeps the sources.
+- **[Persistent state](src/repl-transform.ts#L88)** keeps tables and functions across steps. [Checkpoints](src/lexmount-helpers.ts#L1897) preserve partial results on disk.
+- **[Delivery checks](src/agent.ts#L525)** validate structured output and flag missing or empty files while the agent can still fix them.
+- **[Human control](src/index.ts#L652)** lets you pause, steer and resume. Enable [approval rules](src/core/approval-policy.ts#L184) for selected actions.
 
 ## Quickstart
 
@@ -27,6 +34,9 @@ The [local demo](examples/local.ts) skips an unavailable $4 pass, selects the ch
 ## Run a live task
 
 Set `OPENAI_API_KEY` in your environment and run `pnpm live`. The [example](examples/live.ts) uses the package built in this checkout. Set `MODEL` to switch providers and supply that provider’s credentials.
+
+<details>
+<summary>Show the TypeScript example</summary>
 
 ```ts
 import { Browser, Onsight, Type } from '@lexmount/onsight-web';
@@ -49,23 +59,25 @@ try {
 }
 ```
 
-Use [`followUp()`](src/index.ts#L336) to continue with the same context. Inspect [browser actions](src/page.ts) and [run events](src/events.ts) to see how the agent reached its answer.
+</details>
 
 > [!IMPORTANT]
 > Model-generated JavaScript can access files and the network. Use an isolated environment with limited credentials. Browser domain rules do not sandbox Node.js. Treat saved traces as sensitive.
 
-## Six benchmarks, 1,387 tasks
+## Benchmarks
 
-Lexmount’s full system used DeepSeek V4.1 Flash, hosted tools and Python. The standalone TypeScript engine has yet to run the full suite on its own.
+Lexmount’s full system ran **1,387 tasks** with DeepSeek V4.1 Flash, hosted tools and Python. The standalone TypeScript engine has yet to run the full suite on its own.
 
 | Benchmark | Tasks | Metric | Score |
 | --- | ---: | --- | ---: |
-| Online-Mind2Web | 300 | Task success | **99.00%** |
-| WebVoyager · 13 sites | 512 | Task success | **97.27%** |
-| BU Bench · Binary | 100 | Task success | **92.00%** |
 | Odysseys | 200 | Pass rate across 1,225 rubric items | **88.41%** |
-| OSWorld-Verified · Subset | 75 | Final state score | **79.99%** |
 | BU Bench · Weighted | 200 | Weighted score | **79.38%** |
+| OSWorld-Verified · Subset | 75 | Final state score | **79.99%** |
+| BU Bench · Binary | 100 | Task success | **92.00%** |
+| WebVoyager · 13 sites | 512 | Task success | **97.27%** |
+| Online-Mind2Web | 300 | Task success | **99.00%** |
+
+The archive includes selected retries. Each task counts once. Online-Mind2Web includes a [verification challenge](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/online-mind2web/results/d730f4ff450da1bd60a836163736ef6a_110325/result.json) and a [blocked cart request](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/online-mind2web/results/2c8ef01a92c71ba9ef2e59bb17eea2b3_110325/result.json) as failures. The pass rate was higher on accessible tasks.
 
 [Read the report](https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF) · [Verify the scores](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/scripts/verify_scores.py)
 
