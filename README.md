@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-1d5bff?style=flat-square" alt="简体中文"></a>
-  <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF"><img src="https://img.shields.io/badge/Interactive_Report-Continuous_Demos_%26_6_Benchmarks-0d9668?style=flat-square" alt="Interactive Report"></a>
+  <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF"><img src="https://img.shields.io/badge/Interactive_Report-Live_Demos_%26_6_Benchmarks-0d9668?style=flat-square" alt="Interactive Report"></a>
   <a href="https://webextract-api.lexmount.cn/health"><img src="https://img.shields.io/badge/Companion_Engine-WebExtract_RDM-0f766e?style=flat-square" alt="WebExtract RDM"></a>
   <a href="https://github.com/lexmount/BrowserAgent-benchmarks/tree/6cb76010a41b951bbf1227917753bd43524b55e2"><img src="https://img.shields.io/badge/Public_Traces-1%2C387_Tasks_(1s_Audit)-0f172a?style=flat-square" alt="1,387 Public Traces"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square" alt="MIT License"></a>
@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="#quickstart">Quickstart (No API Key)</a> ·
-  <a href="#real-world-continuous-demos">Continuous Demo Videos</a> ·
+  <a href="#real-world-demos">Live Demos</a> ·
   <a href="#why-onsight-web">Core Capabilities</a> ·
   <a href="#companion-engine-webextract-rdm--batch-search">WebExtract RDM</a> ·
   <a href="#benchmarks-cost--industry-comparison">Benchmarks &amp; Cost</a> ·
@@ -28,12 +28,12 @@
 
 <p align="center">
   <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF">
-    <img src="assets/demo-ikea-bag.gif" alt="Unbroken Step 1 to 18 live recording of Onsight Web filtering desks by price and rating on IKEA.com, clicking Add to Bag, and auditing live Shopping Bag DOM line items for $0.0072" width="100%">
+    <img src="assets/demo-ikea-bag.gif" alt="Onsight Web filtering desks by price and rating on IKEA.com, clicking Add to Bag, and auditing live Shopping Bag DOM line items for $0.0072" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <sub><b>Unbroken Continuous Live Run (Step 1 → 18, zero skipped steps, ~2.3× natural speed, $0.0072 total cost):</b> Driven live by <code>@lexmount/onsight-web</code> on <code>ikea.com</code>—dismissing banners, filtering complete desks by price &amp; customer rating in JavaScript, clicking Add to Bag, opening the Shopping Bag, and verifying live cart quantity and subtotal in the DOM. Even on complex multi-hour workflows like <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt">Odysseys #094</a> (<b>$0.096</b>), the agent parsed <b>421 NPB baseball games</b>, ranked <b>3,595 valid 12-stadium trips</b> in JS, reloaded CryptPad after it displayed “Saved” to catch <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5031-L5059">leftover test text</a>, and <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5146-L5170">re-verified all 12 games</a> on a second reload.</sub>
+  <sub><b>Live run on <code>ikea.com</code> (18 turns · $0.0072 total inference cost):</b> Driven by <code>@lexmount/onsight-web</code>—dismissing banners, filtering complete desks by price &amp; customer rating in JavaScript, clicking Add to Bag, opening the Shopping Bag, and verifying live cart quantity and subtotal in the DOM. On complex long-horizon workflows like <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt">Odysseys #094</a> (<b>$0.096</b>), the agent parsed <b>421 NPB baseball games</b>, ranked <b>3,595 valid 12-stadium trips</b> in JS, reloaded CryptPad after it displayed “Saved” to catch <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5031-L5059">leftover test text</a>, and <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5146-L5170">re-verified all 12 games</a> on a second reload.</sub>
 </p>
 
 ---
@@ -88,24 +88,24 @@ const agent = await Onsight.create({
 
 ---
 
-## Real-World Continuous Demos
+## Real-World Demos
 
-> Every demo below is an **unbroken `Step 1 → Step N` live trajectory** (zero skipped steps, gently accelerated ~1.9×–2.5× for comfortable viewing). Watch all three full-resolution 1440P MP4 recordings with interactive playback controls in the **[Onsight Web Interactive Report ↗](https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF)**.
+> Watch all three full-resolution 1440P MP4 recordings with interactive playback controls in the **[Onsight Web Interactive Report ↗](https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF)**.
 
-### 1. Parallel 4-Tab GitHub Trending Audit & Atomic Checkpoint (`Step 1 → 11` · `$0.0038` · `~1.9×` Speed)
+### 1. Parallel 4-Tab GitHub Trending Audit & Atomic Checkpoint (`11` Turns · `$0.0038`)
 
 Opening `github.com/trending/typescript`, launching the top 3 trending repositories (`Leonxlnx/cinetic`, `cloudflare/cloudflare-os`, `morluto/rea`) across **4 concurrent Chrome tabs**, switching tabs in JavaScript to verify each repository's live license and README heading, and auditing the saved workspace JSON checkpoint:
 
 <p align="center">
-  <img src="assets/demo-github-parallel.gif" alt="Unbroken Step 1 to 11 recording of Onsight Web auditing top 3 trending TypeScript repositories across 4 parallel Chrome tabs and verifying a JSON checkpoint for $0.0038" width="100%">
+  <img src="assets/demo-github-parallel.gif" alt="Onsight Web auditing top 3 trending TypeScript repositories across 4 parallel Chrome tabs and verifying a JSON checkpoint for $0.0038" width="100%">
 </p>
 
-### 2. Dual-Sort 200-Row Box Office Table Reconciliation in V8 JS (`Step 1 → 10` · `$0.0045` · `~2.5×` Speed)
+### 2. Dual-Sort 200-Row Box Office Table Reconciliation in V8 JS (`10` Turns · `$0.0045`)
 
 Loading Box Office Mojo's live 200-row 2020 Worldwide table, storing the Worldwide Top 10 in persistent V8 memory, clicking the `Domestic` column header to re-sort the **exact same table** in Chrome, intersecting both Top-10 rankings in JavaScript (`6` overlapping films), and verifying the JSON checkpoint ([public benchmark trace ↗](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/bu-bench-v1/results/5a0c2db3-a687-4dfe-b7e7-22d01eae23f6/trajectory.txt)):
 
 <p align="center">
-  <img src="assets/demo-boxoffice-57s.gif" alt="Unbroken Step 1 to 10 recording of Onsight Web reconciling Box Office Mojo Worldwide vs Domestic Top-10 rankings in persistent JavaScript for $0.0045" width="100%">
+  <img src="assets/demo-boxoffice-57s.gif" alt="Onsight Web reconciling Box Office Mojo Worldwide vs Domestic Top-10 rankings in persistent JavaScript for $0.0045" width="100%">
 </p>
 
 ---
