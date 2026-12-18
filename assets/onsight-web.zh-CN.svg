@@ -31,11 +31,11 @@
       <path d="M2 27 17 5l8 12M15 27 27 10l11 17H15Z" stroke="#ffffff" fill="none" stroke-width="4.4" stroke-linejoin="round"/>
       <circle cx="33" cy="5" r="3.8" fill="#ff7a45"/>
     </g>
-    <text x="58" y="25" fill="#7fb0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" letter-spacing="1.4">LEXMOUNT 开源引擎  ·  TYPESCRIPT + CHROME CDP  ·  MIT 许可</text>
+    <text x="58" y="25" fill="#7fb0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" letter-spacing="1.4">LEXMOUNT 开源项目  ·  面向真实浏览器的通用网页智能体  ·  MIT 许可</text>
 
     <text x="0" y="106" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-2.8">Onsight <tspan fill="url(#accent)">Web</tspan></text>
-    <text x="2" y="150" fill="#c7d8ef" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">边浏览网页边编写 JavaScript，跨标签页持久保留数据与函数，</text>
-    <text x="2" y="178" fill="#94aecf" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">写入后主动重开页面核验真实结果，不盲信表面「已保存」。</text>
+    <text x="2" y="150" fill="#c7d8ef" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="500">无需预设站点规则，驱动真实浏览器完成跨站检索、比价与多步操作。</text>
+    <text x="2" y="178" fill="#94aecf" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="500">1,387 道权威公网任务实测验证，兼顾旗舰级准确率与美分级成本。</text>
   </g>
 
   <!-- Right 3 KPI Telemetry Cards -->

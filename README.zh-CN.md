@@ -6,20 +6,21 @@
 
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/Language-English-1d5bff?style=flat-square" alt="English"></a>
-  <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF"><img src="https://img.shields.io/badge/%E4%BA%A4%E4%BA%92%E5%BC%8F%E6%8A%A5%E5%91%8A-%E8%BF%9E%E7%BB%AD%E5%AE%9E%E5%BD%95%E4%B8%8E_6_%E5%A4%A7%E5%9F%BA%E5%87%86-0d9668?style=flat-square" alt="交互式评测报告"></a>
+  <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF"><img src="https://img.shields.io/badge/%E4%BA%A4%E4%BA%92%E5%BC%8F%E6%8A%A5%E5%91%8A-%E5%AE%9E%E5%BD%95%E6%BC%94%E7%A4%BA%E4%B8%8E_6_%E5%A4%A7%E5%9F%BA%E5%87%86-0d9668?style=flat-square" alt="交互式评测报告"></a>
   <a href="https://webextract-api.lexmount.cn/health"><img src="https://img.shields.io/badge/%E9%85%8D%E5%A5%97%E6%8A%BD%E5%8F%96%E5%BC%95%E6%93%8E-WebExtract_RDM-0f766e?style=flat-square" alt="WebExtract RDM"></a>
   <a href="https://github.com/lexmount/BrowserAgent-benchmarks/tree/6cb76010a41b951bbf1227917753bd43524b55e2"><img src="https://img.shields.io/badge/%E5%BC%80%E6%BA%90%E8%BD%A8%E8%BF%B9-1%2C387_%E9%A2%98_(1%E7%A7%92%E9%AA%8C%E5%88%86)-0f172a?style=flat-square" alt="1,387 题开源轨迹"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square" alt="MIT License"></a>
 </p>
 
 <p align="center">
-  <b>Onsight Web 是一个通过 CDP 驱动 Chrome、并在持久会话中实时编写与执行 JavaScript 的 TypeScript 网页智能体。</b><br>
-  融合宿主隔离并发网页检索与亚秒级 <b>WebExtract RDM</b> 结构化 DOM 抽取，在一轮代码内串联筛选交互、动态就绪等待、多标签页并行读取、跨页计算以及写入后的重开核验。
+  <b>Onsight Web 是 Lexmount 开源的通用网页智能体（Web Agent）核心引擎，能够驱动真实 Chrome 浏览器在陌生网站上自主完成复杂任务。</b><br>
+  无需预先针对特定网站编写规则：用自然语言交代目标——跨页面检索比价、筛选商品、填写多步表单或编辑在线文档——它即可端到端跑通全流程、自检结果并以美分级成本返回结构化数据。
 </p>
 
 <p align="center">
+  <a href="#什么是-onsight-web">什么是 Onsight Web</a> ·
   <a href="#快速开始免密钥">快速开始（免密钥）</a> ·
-  <a href="#真实任务连续实录演示">连续实录视频</a> ·
+  <a href="#真实任务演示">演示视频</a> ·
   <a href="#核心能力与架构优势">核心能力</a> ·
   <a href="#配套引擎webextract-rdm-结构化抽取与并发搜索">WebExtract RDM</a> ·
   <a href="#六大基准成本耗时与业界对比">评测成绩与成本对比</a> ·
@@ -28,13 +29,23 @@
 
 <p align="center">
   <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF">
-    <img src="assets/demo-ikea-bag.gif" alt="Onsight Web 从 Step 1 到 Step 18 连续零跳步实录：在 IKEA.com 按价格与评分筛选高性价比书桌、点击加购并跳转购物车逐项核实 DOM 数量与金额，全程仅花费 $0.0072" width="100%">
+    <img src="assets/demo-ikea-bag.gif" alt="Onsight Web 在 IKEA.com 按价格与评分筛选高性价比书桌、点击加购并跳转购物车逐项核实 DOM 数量与金额，全程仅花费 $0.0072" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <sub><b>完整连续轨迹实录（Step 1 → Step 18 零跳步，约 2.3 倍舒适倍速，总成本仅 $0.0072）：</b> 由开源引擎 <code>@lexmount/onsight-web</code> 在 <code>ikea.com</code> 实时运行——处理弹窗、用 JavaScript 按价格与用户评分筛选书桌、点击加购、进入购物车并逐项核验真实 DOM 中的商品数量与金额。在超长程复杂任务（如 <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt">Odysseys 第 094 题</a>，整题仅 <b>$0.096</b>）中，智能体抓取 <b>421 场日本职棒赛程</b>、在代码中对 <b>3,595 套 12 主场行程</b>排序，并在 CryptPad 显示「Saved」后主动重开文档揪出 <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5031-L5059">残留测试文字</a>，清理后二次重开<a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5146-L5170">核实全部 12 场比赛无误</a>。</sub>
+  <sub><b><code>ikea.com</code> 真实任务实录（18 步 · 总推理成本仅 $0.0072）：</b> 由开源引擎 <code>@lexmount/onsight-web</code> 驱动——处理弹窗、用 JavaScript 按价格与用户评分筛选书桌、点击加购、进入购物车并逐项核验真实 DOM 中的商品数量与金额。在超长程复杂任务（如 <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt">Odysseys 第 094 题</a>，整题仅 <b>$0.096</b>）中，智能体抓取 <b>421 场日本职棒赛程</b>、在代码中对 <b>3,595 套 12 主场行程</b>排序，并在 CryptPad 显示「Saved」后主动重开文档揪出 <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5031-L5059">残留测试文字</a>，清理后二次重开<a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5146-L5170">核实全部 12 场比赛无误</a>。</sub>
 </p>
+
+---
+
+## 什么是 Onsight Web
+
+现实中的大量线上工作（跨平台查资料比价、操作没有开放 API 的业务后台、填写多步表单、维护在线文档）都必须在真实浏览器里完成：
+
+- **突破聊天大模型与传统爬虫/RPA 的局限**：普通大模型对话无法操作有状态的交互网页；而针对固定页面写死按钮路径的 RPA 脚本，遇到网站改版或突发弹窗就会立刻报错失效。
+- **突破第一代「看图单步点击」Web Agent 的高成本瓶颈**：传统网页智能体「每截一张图、每点一下鼠标就请求一次大模型」，做一道几十步的任务往往耗时数分钟、跨页极易忘数据，单次成本高达 `$1–$5`。
+- **Onsight Web 的解法**（名字取自攀岩术语 *Onsight*：无需预先试爬，初见陌生路线即一次攀通）：作为 MIT 开源的 TypeScript/Node.js 智能体引擎（`@lexmount/onsight-web`），它让大模型在真实 Chrome 会话中批量执行交互与跨页精确计算，配合亚秒级 **WebExtract RDM** 从百 KB 至 MB 级杂乱网页中直接抽取结构化字段，并在交付前主动核验结果，同时支持人工随时暂停、追加指令或审批敏感操作。
 
 ---
 
@@ -88,24 +99,24 @@ const agent = await Onsight.create({
 
 ---
 
-## 真实任务连续实录演示
+## 真实任务演示
 
-> 下方每一段视频均为 **从 `Step 1` 到结束一步不跳的完整连续实录**（仅作约 `1.9×–2.5×` 舒适倍速处理，剔除空白等待、保留完整操作脉络）。前往 **[Onsight Web 双语交互式报告 ↗](https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF)** 可自由切换观看全部三段 1440P 高清 MP4 实录与逐题证据。
+> 前往 **[Onsight Web 双语交互式报告 ↗](https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF)** 可自由切换观看全部三段 1440P 高清 MP4 实录与逐题证据。
 
-### 1. GitHub 趋势榜 4 标签页并行核查与原子检查点自检（`Step 1 → 11` · `$0.0038` · `~1.9×` 倍速）
+### 1. GitHub 趋势榜 4 标签页并行核查与原子检查点自检（`11` 步 · `$0.0038`）
 
 打开 `github.com/trending/typescript`，在 **4 个并行 Chrome 标签页**中同时打开前三大热门仓库（`Leonxlnx/cinetic`、`cloudflare/cloudflare-os`、`morluto/rea`），通过 JavaScript 切换标签页核验各仓库许可证与 README 主标题，并将结构化结果写入本地 JSON 检查点完成自检：
 
 <p align="center">
-  <img src="assets/demo-github-parallel.gif" alt="从 Step 1 到 Step 11 完整连续实录：并发打开 4 个 Chrome 标签页核查 GitHub TypeScript 趋势榜前三大仓库并完成 JSON 检查点核验，花费仅 $0.0038" width="100%">
+  <img src="assets/demo-github-parallel.gif" alt="并发打开 4 个 Chrome 标签页核查 GitHub TypeScript 趋势榜前三大仓库并完成 JSON 检查点核验，花费仅 $0.0038" width="100%">
 </p>
 
-### 2. 200 行在线票房表双维度重排与持久 V8 集合对账（`Step 1 → 10` · `$0.0045` · `~2.5×` 倍速）
+### 2. 200 行在线票房表双维度重排与持久 V8 集合对账（`10` 步 · `$0.0045`）
 
 打开 Box Office Mojo 2020 全球票房榜（200 部影片），将全球票房前十写入持久 V8 变量，在同一张实时网页表格点击 `Domestic` 表头切换北美票房降序重排，直接在 JavaScript 中算出 `6` 部重叠影片并完成本地 JSON 检查点自检（[对应基准开源轨迹 ↗](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/bu-bench-v1/results/5a0c2db3-a687-4dfe-b7e7-22d01eae23f6/trajectory.txt)）：
 
 <p align="center">
-  <img src="assets/demo-boxoffice-57s.gif" alt="从 Step 1 到 Step 10 完整连续实录：在持久 JavaScript 会话内完成 Box Office Mojo 全球与北美双榜前十交叉对账，花费仅 $0.0045" width="100%">
+  <img src="assets/demo-boxoffice-57s.gif" alt="在持久 JavaScript 会话内完成 Box Office Mojo 全球与北美双榜前十交叉对账，花费仅 $0.0045" width="100%">
 </p>
 
 ---
