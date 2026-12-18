@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 292" width="1248" height="292" role="img" aria-labelledby="title desc">
+  <title id="title">Onsight Web</title>
+  <desc id="desc">A TypeScript web agent that browses in Chrome, runs JavaScript across pages and checks the result.</desc>
+  <rect width="1248" height="292" rx="20" fill="#edf4f9"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#0e2541">
+    <g transform="translate(57 45) scale(1.4)">
+      <path d="M2 27 17 5l8 12M15 27 27 10l11 17H15Z" stroke="#204bda" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
+      <circle cx="33" cy="4" r="3.3" fill="#db4f24"/>
+    </g>
+    <text x="129" y="80" font-size="28" letter-spacing="1" font-weight="600">Lexmount</text>
+    <text x="52" y="179" font-size="98" letter-spacing="-6" font-weight="700">Onsight <tspan fill="#204bda">Web</tspan></text>
+    <text x="60" y="241" fill="#415c71" font-size="27" font-family="ui-monospace, monospace">TypeScript  /  Chrome  /  MIT</text>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M641 42V250" stroke="#c1d2e0" stroke-width="2"/>
+      <g stroke-width="3" stroke="#204bda">
+        <rect x="693" y="73" width="96" height="76" rx="9" fill="#b8cffe"/>
+        <rect x="704" y="84" width="96" height="76" rx="9" fill="#dce8ff"/>
+        <rect x="715" y="95" width="96" height="76" rx="9" fill="white"/>
+        <path d="M715 115H811"/>
+        <path d="M730 105h1m9 0h1m9 0h1" stroke-width="5"/>
+        <path d="M732 133h60m-60 17h39" stroke-width="6" stroke="#a6beed"/>
+        <path d="M827 124h42m-10-10 10 10-10 10m143-10h42m-10-10 10 10-10 10" stroke-width="4"/>
+        <circle cx="936" cy="124" r="51" fill="#204bda"/>
+        <path d="m920 110-14 14 14 14m32-28 14 14-14 14m-10-39-12 50" stroke="white" stroke-width="6"/>
+        <path d="M1078 72h47l26 26v65q0 8-8 8h-65q-8 0-8-8V80q0-8 8-8z" fill="white"/>
+        <path d="M1125 72v26h26"/>
+        <path d="M1087 117h43m-43 17h29m-29 17h19" stroke-width="6" stroke="#a6beed"/>
+        <circle cx="1147" cy="154" r="27" fill="#14785c" stroke="#edf4f9" stroke-width="4"/>
+        <path d="m1136 154 7 7 14-16" stroke="white" stroke-width="5"/>
+      </g>
+    </g>
+    <g text-anchor="middle" font-size="25" letter-spacing="-.6" font-weight="600">
+      <text x="751" y="226">Browse</text>
+      <text x="936" y="226">Compute</text>
+      <text x="1115" y="226">Verify</text>
+    </g>
+  </g>
+</svg>
