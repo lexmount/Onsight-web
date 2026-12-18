@@ -1,38 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 292" width="1248" height="292" role="img" aria-labelledby="title desc">
-  <title id="title">Onsight Web</title>
-  <desc id="desc">A TypeScript web agent that browses in Chrome, runs JavaScript across pages and checks the result.</desc>
-  <rect width="1248" height="292" rx="20" fill="#edf4f9"/>
-  <g font-family="Arial, Helvetica, sans-serif" fill="#0e2541">
-    <g transform="translate(57 45) scale(1.4)">
-      <path d="M2 27 17 5l8 12M15 27 27 10l11 17H15Z" stroke="#204bda" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
-      <circle cx="33" cy="4" r="3.3" fill="#db4f24"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 276" width="1248" height="276" role="img" aria-label="Onsight Web">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07101f"/>
+      <stop offset="55%" stop-color="#0c1b35"/>
+      <stop offset="100%" stop-color="#091528"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="25%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#1d5bff" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#1d5bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4f8fff"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1248" height="276" rx="18" fill="url(#bg)"/>
+  <rect width="1248" height="276" rx="18" fill="url(#glow)"/>
+  <!-- Subtle topographic contour lines -->
+  <g fill="none" stroke="#3b82f6" stroke-opacity="0.10" stroke-width="1.5">
+    <path d="M720 276 C790 190, 910 210, 1010 110 C1085 35, 1170 55, 1248 15"/>
+    <path d="M780 276 C850 205, 955 225, 1055 135 C1120 75, 1195 90, 1248 55"/>
+    <path d="M845 276 C915 220, 1005 235, 1100 160 C1155 115, 1210 125, 1248 100"/>
+  </g>
+  <rect x="1" y="1" width="1246" height="274" rx="17" fill="none" stroke="#28436e" stroke-opacity="0.65" stroke-width="1.5"/>
+
+  <!-- Brand Lockup Left -->
+  <g transform="translate(46, 38)">
+    <rect x="0" y="0" width="44" height="38" rx="10" fill="#1d5bff"/>
+    <g transform="translate(6, 5) scale(0.8)">
+      <path d="M2 27 17 5l8 12M15 27 27 10l11 17H15Z" stroke="#ffffff" fill="none" stroke-width="4.4" stroke-linejoin="round"/>
+      <circle cx="33" cy="5" r="3.8" fill="#ff7a45"/>
     </g>
-    <text x="129" y="80" font-size="28" letter-spacing="1" font-weight="600">Lexmount</text>
-    <text x="52" y="179" font-size="98" letter-spacing="-6" font-weight="700">Onsight <tspan fill="#204bda">Web</tspan></text>
-    <text x="60" y="241" fill="#415c71" font-size="27" font-family="ui-monospace, monospace">TypeScript  /  Chrome  /  MIT</text>
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M641 42V250" stroke="#c1d2e0" stroke-width="2"/>
-      <g stroke-width="3" stroke="#204bda">
-        <rect x="693" y="73" width="96" height="76" rx="9" fill="#b8cffe"/>
-        <rect x="704" y="84" width="96" height="76" rx="9" fill="#dce8ff"/>
-        <rect x="715" y="95" width="96" height="76" rx="9" fill="white"/>
-        <path d="M715 115H811"/>
-        <path d="M730 105h1m9 0h1m9 0h1" stroke-width="5"/>
-        <path d="M732 133h60m-60 17h39" stroke-width="6" stroke="#a6beed"/>
-        <path d="M827 124h42m-10-10 10 10-10 10m143-10h42m-10-10 10 10-10 10" stroke-width="4"/>
-        <circle cx="936" cy="124" r="51" fill="#204bda"/>
-        <path d="m920 110-14 14 14 14m32-28 14 14-14 14m-10-39-12 50" stroke="white" stroke-width="6"/>
-        <path d="M1078 72h47l26 26v65q0 8-8 8h-65q-8 0-8-8V80q0-8 8-8z" fill="white"/>
-        <path d="M1125 72v26h26"/>
-        <path d="M1087 117h43m-43 17h29m-29 17h19" stroke-width="6" stroke="#a6beed"/>
-        <circle cx="1147" cy="154" r="27" fill="#14785c" stroke="#edf4f9" stroke-width="4"/>
-        <path d="m1136 154 7 7 14-16" stroke="white" stroke-width="5"/>
-      </g>
+    <text x="58" y="25" fill="#7fb0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" letter-spacing="1.4">LEXMOUNT OPEN SOURCE  ·  TYPESCRIPT + CHROME CDP  ·  MIT LICENSE</text>
+
+    <text x="0" y="106" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-2.8">Onsight <tspan fill="url(#accent)">Web</tspan></text>
+    <text x="2" y="150" fill="#c7d8ef" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">Writes JavaScript as it browses. Keeps data alive across tabs.</text>
+    <text x="2" y="178" fill="#94aecf" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">Reloads web apps to verify what actually saved.</text>
+  </g>
+
+  <!-- Right 3 KPI Telemetry Cards -->
+  <g transform="translate(672, 34)" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif">
+    <g transform="translate(0, 0)">
+      <rect width="532" height="62" rx="11" fill="#0f203c" fill-opacity="0.88" stroke="#2c4a7a" stroke-width="1.2"/>
+      <rect x="0" y="14" width="4" height="34" rx="2" fill="#3b82f6"/>
+      <text x="20" y="38" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="800">1,387 Tasks</text>
+      <text x="222" y="27" fill="#e2ecf9" font-size="14.5" font-weight="700">6 Live Web &amp; Desktop Suites</text>
+      <text x="222" y="47" fill="#89a8cf" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">99.0% OMW · 97.3% WV · 92.0% BU</text>
     </g>
-    <g text-anchor="middle" font-size="25" letter-spacing="-.6" font-weight="600">
-      <text x="751" y="226">Browse</text>
-      <text x="936" y="226">Compute</text>
-      <text x="1115" y="226">Verify</text>
+    <g transform="translate(0, 73)">
+      <rect width="532" height="62" rx="11" fill="#0f203c" fill-opacity="0.88" stroke="#1f5d54" stroke-width="1.2"/>
+      <rect x="0" y="14" width="4" height="34" rx="2" fill="#10b981"/>
+      <text x="20" y="38" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="800">$44.11 Total</text>
+      <text x="222" y="27" fill="#e2ecf9" font-size="14.5" font-weight="700">$0.008 – $0.061 Median / Task</text>
+      <text x="222" y="47" fill="#89a8cf" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">94.7% Prompt Cache Hit Rate</text>
+    </g>
+    <g transform="translate(0, 146)">
+      <rect width="532" height="62" rx="11" fill="#0f203c" fill-opacity="0.88" stroke="#3b4f7a" stroke-width="1.2"/>
+      <rect x="0" y="14" width="4" height="34" rx="2" fill="#f59e0b"/>
+      <text x="20" y="38" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="800">1/33× – 1/340×</text>
+      <text x="222" y="27" fill="#e2ecf9" font-size="14.5" font-weight="700">Cost vs Closed Frontier Agents</text>
+      <text x="222" y="47" fill="#89a8cf" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">100% Public Traces &amp; 1s Audit</text>
     </g>
   </g>
 </svg>

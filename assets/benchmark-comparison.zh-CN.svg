@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 666" width="1248" height="666" role="img" aria-label="六大权威基准（1,387 题）实测全景：精度、耗时、单题成本与业界方案对比">
+  <rect width="1248" height="666" rx="16" fill="#eef3f9" stroke="#cbd8e8" stroke-width="1.5"/>
+  <!-- Top Dark Header -->
+  <path d="M0 16 Q0 0 16 0 H1232 Q1248 0 1248 16 V92 H0 Z" fill="#091426"/>
+  <text x="28" y="38" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" letter-spacing="-0.4">六大权威基准（1,387 题）实测全景：精度、耗时、单题成本与业界方案对比</text>
+  <text x="28" y="64" fill="#94b1d8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">Lexmount 完整系统（基于 DeepSeek V4.1 Flash）实测 · 1,387 题总费用仅 $44.11 · 提示词缓存命中率 94.7%</text>
+
+  <!-- Legend Row -->
+  <g transform="translate(28, 106)" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#334a66">
+    <rect x="0" y="0" width="18" height="11" rx="4" fill="#1d5bff"/>
+    <text x="25" y="10">全部执行主分数（严格全分母）</text>
+
+    <rect x="290" y="0" width="18" height="11" rx="4" fill="#10b981" fill-opacity="0.35" stroke="#10b981" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="315" y="10">排除已核实外部阻碍后的可达上限</text>
+
+    <circle cx="725" cy="5.5" r="4" fill="#f59e0b" stroke="#0f172a" stroke-width="1.3"/>
+    <text x="736" y="10">公开竞品基线成绩</text>
+  </g>
+
+  
+    <g transform="translate(24, 136)">
+      <rect width="1200" height="70" rx="10" fill="#ffffff" stroke="#dde7f2" stroke-width="1"/>
+      <!-- Name & tasks -->
+      <text x="18" y="29" fill="#0b192c" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="750">Online-Mind2Web</text>
+      <text x="18" y="50" fill="#5a708c" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">300 题跨站真实导航</text>
+
+      <!-- Track -->
+      <rect x="258" y="17" width="430" height="16" rx="8" fill="#e6eef7"/>
+      <!-- Accessible extension -->
+      <rect x="258" y="17" width="428.5" height="16" rx="8" fill="#10b981" fill-opacity="0.34" stroke="#10b981" stroke-width="1" stroke-dasharray="3,2"/>
+      <!-- Primary strict all-task bar -->
+      <rect x="258" y="17" width="425.7" height="16" rx="8" fill="#1d5bff"/>
+      <!-- Peer reference tick -->
+      <line x1="679.4" y1="12" x2="679.4" y2="38" stroke="#0f172a" stroke-width="2.4"/>
+      <circle cx="679.4" cy="12" r="3.2" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+
+      <!-- Peer caption under bar -->
+      <text x="258" y="53" fill="#475d78" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="550">原分追平 GPT-5.5 (99.0%) · 超越 BU Cloud (98.0%) · 成本仅 Dassi 1/21</text>
+
+      <!-- Primary Score -->
+      <text x="772" y="34" text-anchor="end" fill="#1d5bff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="800">99.00%</text>
+
+      <!-- Cost & Median Wall Time -->
+      <rect x="794" y="13" width="248" height="44" rx="8" fill="#f0f6ff" stroke="#d4e3fb" stroke-width="1"/>
+      <text x="808" y="31" fill="#0d9668" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="800">$0.0155</text>
+      <text x="880" y="31" fill="#526782" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">/ 题中位</text>
+      <text x="950" y="31" fill="#0b192c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">4m 56s</text>
+      <text x="808" y="48" fill="#526782" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="600">排除外因可达: 99.66%</text>
+
+      <!-- Right Cost Advantage Badge -->
+      <rect x="1056" y="18" width="126" height="34" rx="17" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+      <text x="1119" y="39" text-anchor="middle" fill="#065f46" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="800">1/21 成本</text>
+    </g>
+    <g transform="translate(24, 216)">
+      <rect width="1200" height="70" rx="10" fill="#f6f9fd" stroke="#dde7f2" stroke-width="1"/>
+      <!-- Name & tasks -->
+      <text x="18" y="29" fill="#0b192c" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="750">WebVoyager</text>
+      <text x="18" y="50" fill="#5a708c" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">512 题 · 13 大公网站点</text>
+
+      <!-- Track -->
+      <rect x="258" y="17" width="430" height="16" rx="8" fill="#e6eef7"/>
+      <!-- Accessible extension -->
+      <rect x="258" y="17" width="424.0" height="16" rx="8" fill="#10b981" fill-opacity="0.34" stroke="#10b981" stroke-width="1" stroke-dasharray="3,2"/>
+      <!-- Primary strict all-task bar -->
+      <rect x="258" y="17" width="418.3" height="16" rx="8" fill="#1d5bff"/>
+      <!-- Peer reference tick -->
+      <line x1="675.5" y1="12" x2="675.5" y2="38" stroke="#0f172a" stroke-width="2.4"/>
+      <circle cx="675.5" cy="12" r="3.2" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+
+      <!-- Peer caption under bar -->
+      <text x="258" y="53" fill="#475d78" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="550">原分超越 Surfer 2 (97.1%) · 7 站满分 · 成本仅 Claude Fable 5 ($1.36) 的 1/166</text>
+
+      <!-- Primary Score -->
+      <text x="772" y="34" text-anchor="end" fill="#1d5bff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="800">97.27%</text>
+
+      <!-- Cost & Median Wall Time -->
+      <rect x="794" y="13" width="248" height="44" rx="8" fill="#f0f6ff" stroke="#d4e3fb" stroke-width="1"/>
+      <text x="808" y="31" fill="#0d9668" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="800">$0.0082</text>
+      <text x="880" y="31" fill="#526782" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">/ 题中位</text>
+      <text x="950" y="31" fill="#0b192c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">2m 10s</text>
+      <text x="808" y="48" fill="#526782" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="600">排除外因可达: 98.61%</text>
+
+      <!-- Right Cost Advantage Badge -->
+      <rect x="1056" y="18" width="126" height="34" rx="17" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+      <text x="1119" y="39" text-anchor="middle" fill="#065f46" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="800">1/166 成本</text>
+    </g>
+    <g transform="translate(24, 296)">
+      <rect width="1200" height="70" rx="10" fill="#ffffff" stroke="#dde7f2" stroke-width="1"/>
+      <!-- Name & tasks -->
+      <text x="18" y="29" fill="#0b192c" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="750">BU Bench · Binary</text>
+      <text x="18" y="50" fill="#5a708c" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">100 题多跳检索核验</text>
+
+      <!-- Track -->
+      <rect x="258" y="17" width="430" height="16" rx="8" fill="#e6eef7"/>
+      <!-- Accessible extension -->
+      <rect x="258" y="17" width="420.8" height="16" rx="8" fill="#10b981" fill-opacity="0.34" stroke="#10b981" stroke-width="1" stroke-dasharray="3,2"/>
+      <!-- Primary strict all-task bar -->
+      <rect x="258" y="17" width="395.6" height="16" rx="8" fill="#1d5bff"/>
+      <!-- Peer reference tick -->
+      <line x1="642.9" y1="12" x2="642.9" y2="38" stroke="#0f172a" stroke-width="2.4"/>
+      <circle cx="642.9" cy="12" r="3.2" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+
+      <!-- Peer caption under bar -->
+      <text x="258" y="53" fill="#475d78" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="550">原分超越 Opus 4.8 (89.5%) · 排除外因达 97.9% · 成本仅 Claude 方案 ($5.81) 1/340</text>
+
+      <!-- Primary Score -->
+      <text x="772" y="34" text-anchor="end" fill="#1d5bff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="800">92.00%</text>
+
+      <!-- Cost & Median Wall Time -->
+      <rect x="794" y="13" width="248" height="44" rx="8" fill="#f0f6ff" stroke="#d4e3fb" stroke-width="1"/>
+      <text x="808" y="31" fill="#0d9668" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="800">$0.0171</text>
+      <text x="880" y="31" fill="#526782" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">/ 题中位</text>
+      <text x="950" y="31" fill="#0b192c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">4m 32s</text>
+      <text x="808" y="48" fill="#526782" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="600">排除外因可达: 97.87%</text>
+
+      <!-- Right Cost Advantage Badge -->
+      <rect x="1056" y="18" width="126" height="34" rx="17" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+      <text x="1119" y="39" text-anchor="middle" fill="#065f46" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="800">1/340 成本</text>
+    </g>
+    <g transform="translate(24, 376)">
+      <rect width="1200" height="70" rx="10" fill="#f6f9fd" stroke="#dde7f2" stroke-width="1"/>
+      <!-- Name & tasks -->
+      <text x="18" y="29" fill="#0b192c" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="750">Odysseys</text>
+      <text x="18" y="50" fill="#5a708c" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">200 题长程协作 · 1,225 评分项</text>
+
+      <!-- Track -->
+      <rect x="258" y="17" width="430" height="16" rx="8" fill="#e6eef7"/>
+      <!-- Accessible extension -->
+      <rect x="258" y="17" width="401.4" height="16" rx="8" fill="#10b981" fill-opacity="0.34" stroke="#10b981" stroke-width="1" stroke-dasharray="3,2"/>
+      <!-- Primary strict all-task bar -->
+      <rect x="258" y="17" width="380.2" height="16" rx="8" fill="#1d5bff"/>
+      <!-- Peer reference tick -->
+      <line x1="633.8" y1="12" x2="633.8" y2="38" stroke="#0f172a" stroke-width="2.4"/>
+      <circle cx="633.8" cy="12" r="3.2" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+
+      <!-- Peer caption under bar -->
+      <text x="258" y="53" fill="#475d78" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="550">原分超越 Opus 4.7 (87.4%) · 最难 Hard 组原分达 94.7%（排除外因 95.2%）</text>
+
+      <!-- Primary Score -->
+      <text x="772" y="34" text-anchor="end" fill="#1d5bff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="800">88.41%</text>
+
+      <!-- Cost & Median Wall Time -->
+      <rect x="794" y="13" width="248" height="44" rx="8" fill="#f0f6ff" stroke="#d4e3fb" stroke-width="1"/>
+      <text x="808" y="31" fill="#0d9668" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="800">$0.0610</text>
+      <text x="880" y="31" fill="#526782" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">/ 题中位</text>
+      <text x="950" y="31" fill="#0b192c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">19m 33s</text>
+      <text x="808" y="48" fill="#526782" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="600">排除外因可达: 93.36%</text>
+
+      <!-- Right Cost Advantage Badge -->
+      <rect x="1056" y="18" width="126" height="34" rx="17" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+      <text x="1119" y="39" text-anchor="middle" fill="#065f46" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="800">102 题全满分</text>
+    </g>
+    <g transform="translate(24, 456)">
+      <rect width="1200" height="70" rx="10" fill="#ffffff" stroke="#dde7f2" stroke-width="1"/>
+      <!-- Name & tasks -->
+      <text x="18" y="29" fill="#0b192c" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="750">OSWorld-Verified</text>
+      <text x="18" y="50" fill="#5a708c" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">75 题 Ubuntu 桌面×浏览器协同</text>
+
+      <!-- Track -->
+      <rect x="258" y="17" width="430" height="16" rx="8" fill="#e6eef7"/>
+      <!-- Accessible extension -->
+      <rect x="258" y="17" width="363.3" height="16" rx="8" fill="#10b981" fill-opacity="0.34" stroke="#10b981" stroke-width="1" stroke-dasharray="3,2"/>
+      <!-- Primary strict all-task bar -->
+      <rect x="258" y="17" width="344.0" height="16" rx="8" fill="#1d5bff"/>
+      <!-- Peer reference tick -->
+      <line x1="594.4" y1="12" x2="594.4" y2="38" stroke="#0f172a" stroke-width="2.4"/>
+      <circle cx="594.4" cy="12" r="3.2" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+
+      <!-- Peer caption under bar -->
+      <text x="258" y="53" fill="#475d78" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="550">原分超越 Intelligence-Indeed (78.2%) 与 Claude CU (77.1%) · 浏览器×文件 88.9%</text>
+
+      <!-- Primary Score -->
+      <text x="772" y="34" text-anchor="end" fill="#1d5bff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="800">79.99%</text>
+
+      <!-- Cost & Median Wall Time -->
+      <rect x="794" y="13" width="248" height="44" rx="8" fill="#f0f6ff" stroke="#d4e3fb" stroke-width="1"/>
+      <text x="808" y="31" fill="#0d9668" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="800">$0.0102</text>
+      <text x="880" y="31" fill="#526782" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">/ 题中位</text>
+      <text x="950" y="31" fill="#0b192c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">2m 15s</text>
+      <text x="808" y="48" fill="#526782" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="600">排除外因可达: 84.50%</text>
+
+      <!-- Right Cost Advantage Badge -->
+      <rect x="1056" y="18" width="126" height="34" rx="17" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+      <text x="1119" y="39" text-anchor="middle" fill="#065f46" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="800">2分15秒极速</text>
+    </g>
+    <g transform="translate(24, 536)">
+      <rect width="1200" height="70" rx="10" fill="#f6f9fd" stroke="#dde7f2" stroke-width="1"/>
+      <!-- Name & tasks -->
+      <text x="18" y="29" fill="#0b192c" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="750">BU Bench · Weighted</text>
+      <text x="18" y="50" fill="#5a708c" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">200 题高对抗商业公网加权</text>
+
+      <!-- Track -->
+      <rect x="258" y="17" width="430" height="16" rx="8" fill="#e6eef7"/>
+      <!-- Accessible extension -->
+      <rect x="258" y="17" width="363.4" height="16" rx="8" fill="#10b981" fill-opacity="0.34" stroke="#10b981" stroke-width="1" stroke-dasharray="3,2"/>
+      <!-- Primary strict all-task bar -->
+      <rect x="258" y="17" width="341.3" height="16" rx="8" fill="#1d5bff"/>
+      <!-- Peer reference tick -->
+      <line x1="580.5" y1="12" x2="580.5" y2="38" stroke="#0f172a" stroke-width="2.4"/>
+      <circle cx="580.5" cy="12" r="3.2" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+
+      <!-- Peer caption under bar -->
+      <text x="258" y="53" fill="#475d78" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="550">原分超越 Opus 5.5 (75.0%) 与 BU Cloud (72.9%) · 成本仅 GPT-6.1 Sol ($1.92) 1/33</text>
+
+      <!-- Primary Score -->
+      <text x="772" y="34" text-anchor="end" fill="#1d5bff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="800">79.38%</text>
+
+      <!-- Cost & Median Wall Time -->
+      <rect x="794" y="13" width="248" height="44" rx="8" fill="#f0f6ff" stroke="#d4e3fb" stroke-width="1"/>
+      <text x="808" y="31" fill="#0d9668" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="800">$0.0586</text>
+      <text x="880" y="31" fill="#526782" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">/ 题中位</text>
+      <text x="950" y="31" fill="#0b192c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">13m 21s</text>
+      <text x="808" y="48" fill="#526782" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="600">排除外因可达: 84.52%</text>
+
+      <!-- Right Cost Advantage Badge -->
+      <rect x="1056" y="18" width="126" height="34" rx="17" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+      <text x="1119" y="39" text-anchor="middle" fill="#065f46" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="800">1/33 成本</text>
+    </g>
+
+  <text x="28" y="644" fill="#4e647f" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500">注：蓝色主条与粗体百分比为严格全分母主分数（所有反爬验证墙、HTTP 403、题面过期日期均按 0 分计入）；绿色延伸段指示排除已核实外部阻碍后的可达表现，六套明细见下方说明。</text>
+</svg>
