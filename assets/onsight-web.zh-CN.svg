@@ -34,8 +34,8 @@
     <text x="58" y="25" fill="#7fb0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" letter-spacing="1.4">LEXMOUNT 开源项目  ·  面向真实浏览器的通用网页智能体  ·  MIT 许可</text>
 
     <text x="0" y="106" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-2.8">Onsight <tspan fill="url(#accent)">Web</tspan></text>
-    <text x="2" y="150" fill="#c7d8ef" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">无需预设站点规则，驱动真实浏览器自主完成跨站检索、筛选比价与多步操作。</text>
-    <text x="2" y="178" fill="#94aecf" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">1,387 道权威公网任务实测验证，兼顾旗舰级准确率与美分级单次成本。</text>
+    <text x="2" y="150" fill="#c7d8ef" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="500">无需预设站点规则，驱动真实浏览器完成跨站检索、比价与多步操作。</text>
+    <text x="2" y="178" fill="#94aecf" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="500">1,387 道权威公网任务实测验证，兼顾旗舰级准确率与美分级成本。</text>
   </g>
 
   <!-- Right 3 KPI Telemetry Cards -->
