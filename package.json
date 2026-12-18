@@ -1,0 +1,43 @@
+{
+  "name": "@lexmount/onsight-web",
+  "version": "0.1.0",
+  "description": "A web agent that writes and runs JavaScript to navigate Chrome, collect evidence and verify results.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "pnpm build && tsc --noEmit --target ES2023 --module NodeNext --strict --skipLibCheck examples/local.ts examples/live.ts",
+    "demo": "node examples/local.ts",
+    "live": "node examples/live.ts"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "0.87.1",
+    "@earendil-works/pi-ai": "0.87.1",
+    "@earendil-works/pi-coding-agent": "0.87.1",
+    "acorn": "^8.19.2",
+    "devtools-protocol": "0.0.1692173",
+    "typebox": "1.3.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lexmount/Onsight-web.git"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "LICENSE"
+  ]
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+artifacts/
+*.tsbuildinfo
+.env
+.env.*
+*.log
+.browser-use/
+.DS_Store
