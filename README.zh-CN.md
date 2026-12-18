@@ -6,32 +6,34 @@
 
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/Language-English-1d5bff?style=flat-square" alt="English"></a>
-  <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF"><img src="https://img.shields.io/badge/%E4%BA%A4%E4%BA%92%E5%BC%8F%E6%8A%A5%E5%91%8A-6_%E5%A4%A7%E5%9F%BA%E5%87%86%E4%B8%8E%E9%AB%98%E6%B8%85%E8%A7%86%E9%A2%91-0d9668?style=flat-square" alt="交互式评测报告"></a>
+  <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF"><img src="https://img.shields.io/badge/%E4%BA%A4%E4%BA%92%E5%BC%8F%E6%8A%A5%E5%91%8A-%E8%BF%9E%E7%BB%AD%E5%AE%9E%E5%BD%95%E4%B8%8E_6_%E5%A4%A7%E5%9F%BA%E5%87%86-0d9668?style=flat-square" alt="交互式评测报告"></a>
+  <a href="https://webextract-api.lexmount.cn/health"><img src="https://img.shields.io/badge/%E9%85%8D%E5%A5%97%E6%8A%BD%E5%8F%96%E5%BC%95%E6%93%8E-WebExtract_RDM-0f766e?style=flat-square" alt="WebExtract RDM"></a>
   <a href="https://github.com/lexmount/BrowserAgent-benchmarks/tree/6cb76010a41b951bbf1227917753bd43524b55e2"><img src="https://img.shields.io/badge/%E5%BC%80%E6%BA%90%E8%BD%A8%E8%BF%B9-1%2C387_%E9%A2%98_(1%E7%A7%92%E9%AA%8C%E5%88%86)-0f172a?style=flat-square" alt="1,387 题开源轨迹"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square" alt="MIT License"></a>
 </p>
 
 <p align="center">
   <b>Onsight Web 是一个通过 CDP 驱动 Chrome、并在持久会话中实时编写与执行 JavaScript 的 TypeScript 网页智能体。</b><br>
-  告别「每点一下按钮就往返一次大模型」：它在一段代码里串联筛选交互、DOM 就绪等待、多标签页并行读取、跨页计算以及写入后的重开核验。
+  融合宿主隔离并发网页检索与亚秒级 <b>WebExtract RDM</b> 结构化 DOM 抽取，在一轮代码内串联筛选交互、动态就绪等待、多标签页并行读取、跨页计算以及写入后的重开核验。
 </p>
 
 <p align="center">
   <a href="#快速开始免密钥">快速开始（免密钥）</a> ·
-  <a href="#真实任务演示视频">演示视频</a> ·
+  <a href="#真实任务连续实录演示">连续实录视频</a> ·
   <a href="#核心能力与架构优势">核心能力</a> ·
+  <a href="#配套引擎webextract-rdm-结构化抽取与并发搜索">WebExtract RDM</a> ·
   <a href="#六大基准成本耗时与业界对比">评测成绩与成本对比</a> ·
   <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF">双语交互式报告 ↗</a>
 </p>
 
 <p align="center">
   <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF">
-    <img src="assets/demo-hero-cryptpad.gif" alt="Onsight Web 抓取 421 场日本职棒赛程、在 JS 中对 3,595 套 12 主场行程排序、在 CryptPad 显示已保存后重开揪出残留测试文字并二次核验全部 12 场比赛" width="100%">
+    <img src="assets/demo-ikea-bag.gif" alt="Onsight Web 从 Step 1 到 Step 18 连续零跳步实录：在 IKEA.com 按价格与评分筛选高性价比书桌、点击加购并跳转购物车逐项核实 DOM 数量与金额，全程仅花费 $0.0072" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <sub><b>网页显示「已保存」之后，真的写进去了吗？</b> 在 <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt">Odysseys 第 094 题</a>（整题推理成本仅 <b>$0.096</b>）中，智能体从 <code>npb.jp</code> 抓取 <b>421 场比赛</b>，用代码对 <b>3,595 套候选行程</b>排序，把覆盖 12 座主场的行程写入 CryptPad。尽管编辑器已提示「Saved」，智能体重开文档后发现顶部仍残留 <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5031-L5059">测试标题与段落</a>，随即清理重写并二次重开，<a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5146-L5170">确认 12 场比赛完整无误</a>。</sub>
+  <sub><b>完整连续轨迹实录（Step 1 → Step 18 零跳步，约 2.3 倍舒适倍速，总成本仅 $0.0072）：</b> 由开源引擎 <code>@lexmount/onsight-web</code> 在 <code>ikea.com</code> 实时运行——处理弹窗、用 JavaScript 按价格与用户评分筛选书桌、点击加购、进入购物车并逐项核验真实 DOM 中的商品数量与金额。在超长程复杂任务（如 <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt">Odysseys 第 094 题</a>，整题仅 <b>$0.096</b>）中，智能体抓取 <b>421 场日本职棒赛程</b>、在代码中对 <b>3,595 套 12 主场行程</b>排序，并在 CryptPad 显示「Saved」后主动重开文档揪出 <a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5031-L5059">残留测试文字</a>，清理后二次重开<a href="https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/odysseys-v1/results/fc98d55986ef93480fb659db44e070c04f93301a/trajectory.txt#L5146-L5170">核实全部 12 场比赛无误</a>。</sub>
 </p>
 
 ---
@@ -42,6 +44,8 @@
 | :--- | :--- | :--- |
 | **单回合复合 JS 执行** | 在同一次模型调用内完成点击筛选、`page.waitFor` 动态条件等待与更新后的数据提取，显著压缩模型往返步数与端到端延迟。 | [`src/page.ts`](src/page.ts#L431) |
 | **跨页面持久 V8 会话** | 表格、变量与自定义函数在切换页面后依然保留；基于 AST 的顶层变量透明重绑定，避免多轮对话中 `const` / `let` 重复声明报错。 | [`src/repl-transform.ts`](src/repl-transform.ts#L88) |
+| **宿主隔离并发搜索 `search()`** | REPL 预载 `await search([q1..q8])`，单回合最多并发执行 8 条检索；API 密钥严格隔离在宿主进程内，免去打开浏览器硬撞搜索引擎验证墙。 | [`src/core/search.ts`](src/core/search.ts#L41) |
+| **WebExtract RDM 结构化抽取** | REPL 预载 `await webextract(schema, instruction)`，0ms 直采当前标签页渲染态 DOM（保留登录态、Shadow DOM 与 JSON-LD），由 RDM 模型在 0.3–0.7 秒内返回严格遵循 Schema 的 JSON 与原文引文。 | [`src/core/webextract.ts`](src/core/webextract.ts#L697) |
 | **12 标签页并行读取与降噪** | 支持最多 12 个页面并发打开与提取，剔除脚本广告噪声并保留 JSON-LD 与表格结构，完整正文落盘备查、仅向模型回传关键词上下文。 | [`src/lexmount-helpers.ts`](src/lexmount-helpers.ts#L2353) |
 | **自适应等待与 94.7% 缓存命中** | 用网络/DOM 静默探针替代固定秒数盲等；消除每步动态时间戳对上下文前缀的污染，实现 **94.7% 提示词缓存命中率**。 | [`src/core/budget-delivery.ts`](src/core/budget-delivery.ts#L81) |
 | **原子分段保存与交付前自检** | `checkpoint()` 将阶段结果原子写入磁盘，超时或重启不丢进度；交付护栏自动校验结构化 Schema、拦截空文件与占位草稿，并触发重开复核。 | [`src/agent.ts`](src/agent.ts#L529) · [`src/lexmount-helpers.ts`](src/lexmount-helpers.ts#L1897) |
@@ -49,31 +53,66 @@
 
 ---
 
-## 真实任务演示视频
+## 配套引擎：WebExtract RDM 结构化抽取与并发搜索
 
-> 前往 **[Onsight Web 双语交互式报告 ↗](https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF)** 可自由切换观看全部三段 1440P 高清 MP4 实录与逐题证据。
+现代电商与复杂业务网页动辄包含 **400 KB 至 2.2 MB 以上**的深层水合 DOM。如果把原始 HTML 直接塞进通用推理大模型，不仅大量消耗上下文与费用，多轮长程任务的准确率也会急剧衰减。
 
-### 1. 穿越 5 层运营商弹窗的复杂电商配置与购物车核验（`$0.019` · `100/100` 满分）
+**WebExtract RDM**（`https://webextract-api.lexmount.cn`）是 Lexmount 专为「重噪声 HTML → 严格 JSON Schema 与逐字引文」打造的高并发结构化抽取引擎，已在 **1,387 题智能体基准实测**以及多行业冷页（**SWDE**）和重型现代电商页（**Zyte 中位 400 KB+ / P90 1.3 MB**）阶梯高并发压测中充分验证：
 
-在英国运营商 `ee.co.uk` 选配 **群青色 iPhone 16**、绑定月付套餐与 eSIM，连续稳健越过 Cookie 授权、碎屏险确认、反诈包挽留、消费限额与手机壳加购 5 道弹窗，勾选 **Apple Arcade** 权益包，并在结账前滑出购物车抽屉逐项核实 DOM 明细（[完整开源轨迹 ↗](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/bu-bench-v2.1/results/bu2-144/trajectory.txt)）：
+- **亚秒级结构化抽取（`0.32s–0.67s`）**：即使面对 **2.2 MB** 重型商业网页也能亚秒级返回严格遵循 JSON Schema 的结果，原生支持 `?keepalive=true` 流式心跳防网关超时。
+- **0ms 浏览器渲染态 DOM 直采**（[`EXTRACT_DOM_JS`](src/core/webextract.ts#L34)）：直接从当前活跃 Chrome 标签页提取水合后的语义 DOM，完整保留登录态、开放 Shadow DOM、`aria-*`/`data-*` 属性、绝对链接与 `<script type="application/ld+json">`，同时剥离脚本、SVG 与 Base64 噪声。
+- **宿主进程凭据隔离与无密钥平滑降级**：检索与抽取密钥始终留在宿主 Node 进程中，绝不进入代码执行子进程；未配置远程凭据时，`webextract()` 自动降级为本地 JSON-LD 与语义 DOM 抽取。
+- **既可在 Onsight Web 内一键启用，也可通过公网 HTTPS 独立接入任何数据管线**（健康检查：`GET https://webextract-api.lexmount.cn/health`）：
+
+```ts
+const agent = await Onsight.create({
+  model: 'openai/gpt-5.4',
+  browser: Browser.chromium({ headless: true }),
+  llmapiWebextract: {
+    url: 'https://webextract-api.lexmount.cn/extract/webextract_jev', // 自动启用 ?keepalive=true
+    apiKey: process.env.WEBEXTRACT_API_KEY,
+  },
+  llmapiSearch: {
+    url: process.env.SEARCH_API_URL!,
+    apiKey: process.env.SEARCH_API_KEY!,
+  },
+});
+
+// 在智能体的 JavaScript REPL 中直接调用（0ms 采集当前标签页 -> 严格 JSON + 原文引文）：
+// const { data } = await webextract({
+//   product: '商品标题',
+//   price: '当前售价',
+//   citations: [{ topic: '退换货政策', quote: '页面原文逐字句子' }],
+// });
+```
+
+---
+
+## 真实任务连续实录演示
+
+> 下方每一段视频均为 **从 `Step 1` 到结束一步不跳的完整连续实录**（仅作约 `1.9×–2.5×` 舒适倍速处理，剔除空白等待、保留完整操作脉络）。前往 **[Onsight Web 双语交互式报告 ↗](https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF)** 可自由切换观看全部三段 1440P 高清 MP4 实录与逐题证据。
+
+### 1. GitHub 趋势榜 4 标签页并行核查与原子检查点自检（`Step 1 → 11` · `$0.0038` · `~1.9×` 倍速）
+
+打开 `github.com/trending/typescript`，在 **4 个并行 Chrome 标签页**中同时打开前三大热门仓库（`Leonxlnx/cinetic`、`cloudflare/cloudflare-os`、`morluto/rea`），通过 JavaScript 切换标签页核验各仓库许可证与 README 主标题，并将结构化结果写入本地 JSON 检查点完成自检：
 
 <p align="center">
-  <img src="assets/demo-ee-iphone16.gif" alt="EE.co.uk 选配群青色 iPhone 16、月付套餐与 Apple Arcade 并核验购物车抽屉，单题仅花费 $0.019" width="100%">
+  <img src="assets/demo-github-parallel.gif" alt="从 Step 1 到 Step 11 完整连续实录：并发打开 4 个 Chrome 标签页核查 GitHub TypeScript 趋势榜前三大仓库并完成 JSON 检查点核验，花费仅 $0.0038" width="100%">
 </p>
 
-### 2. 57 秒、半美分完成在线双榜排序与集合对账（`$0.0056` · `12` 回合）
+### 2. 200 行在线票房表双维度重排与持久 V8 集合对账（`Step 1 → 10` · `$0.0045` · `~2.5×` 倍速）
 
-打开 Box Office Mojo 2020 全球票房榜（200 部影片），将全球票房前十写入持久 V8 变量，在同一张实时表格切换北美票房降序重排，直接在 JavaScript 中算出 6 部重叠影片并完成本地 JSON 检查点自检——全程仅 **57.0 秒、花费 $0.0056**（[完整开源轨迹 ↗](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/bu-bench-v1/results/5a0c2db3-a687-4dfe-b7e7-22d01eae23f6/trajectory.txt)）：
+打开 Box Office Mojo 2020 全球票房榜（200 部影片），将全球票房前十写入持久 V8 变量，在同一张实时网页表格点击 `Domestic` 表头切换北美票房降序重排，直接在 JavaScript 中算出 `6` 部重叠影片并完成本地 JSON 检查点自检（[对应基准开源轨迹 ↗](https://github.com/lexmount/BrowserAgent-benchmarks/blob/6cb76010a41b951bbf1227917753bd43524b55e2/bu-bench-v1/results/5a0c2db3-a687-4dfe-b7e7-22d01eae23f6/trajectory.txt)）：
 
 <p align="center">
-  <img src="assets/demo-boxoffice-57s.gif" alt="57 秒花费 $0.0056 在持久 JavaScript 会话内完成 Box Office Mojo 全球与北美双榜前十交叉对账" width="100%">
+  <img src="assets/demo-boxoffice-57s.gif" alt="从 Step 1 到 Step 10 完整连续实录：在持久 JavaScript 会话内完成 Box Office Mojo 全球与北美双榜前十交叉对账，花费仅 $0.0045" width="100%">
 </p>
 
 ---
 
 ## 六大基准、成本耗时与业界对比
 
-Lexmount 完整生产系统（基于本仓库同源 TypeScript 网页编码内核，配合托管检索/抽取工具与 Python 协处理，主模型采用 **DeepSeek V4.1 Flash**，冻结提交 `e26c48d2`）在 **6 大权威公网与桌面浏览器基准（共 1,387 道真实任务）** 上完成了官方裁判实测。**全部 1,387 题总推理账单仅 $44.11**（单题中位 `$0.0162` / 均值 `$0.0318`，按官方闲时单价 `$0.003/1M` 缓存命中输入、`$0.15/1M` 未命中输入、`$0.60/1M` 输出核算，整体提示词缓存命中率高达 **94.73%**）。本仓库开源的 `@lexmount/onsight-web` 为独立可运行的 TypeScript 核心引擎包，尚未单独重跑全部 1,387 题。
+Lexmount 完整生产系统（基于本仓库同源 TypeScript 网页编码内核，配合宿主并发搜索、**WebExtract RDM** 与 Python 协处理，主模型采用 **DeepSeek V4.1 Flash**，冻结提交 `e26c48d2`）在 **6 大权威公网与桌面浏览器基准（共 1,387 道真实任务）** 上完成了官方裁判实测。**全部 1,387 题总推理账单仅 $44.11**（单题中位 `$0.0162` / 均值 `$0.0318`，按官方闲时单价 `$0.003/1M` 缓存命中输入、`$0.15/1M` 未命中输入、`$0.60/1M` 输出核算，整体提示词缓存命中率高达 **94.73%**）。本仓库开源的 `@lexmount/onsight-web` 为独立可运行的 TypeScript 核心引擎包，尚未单独重跑全部 1,387 题。
 
 <p align="center">
   <a href="https://yours.lexmount.cn/artifact-site/s/AvuJI6aSM_PF#scores">
